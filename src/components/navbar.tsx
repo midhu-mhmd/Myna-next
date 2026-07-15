@@ -31,11 +31,10 @@ export function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
             ? "bg-black/70 backdrop-blur-xl border-b border-white/5 py-3"
             : "bg-transparent py-5"
-        }`}
+          }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8">
           {/* Logo */}
@@ -66,7 +65,7 @@ export function Navbar() {
           {/* Desktop CTA */}
           <div className="hidden md:block">
             <MagneticButton
-              href="#contact"
+              href="/contact"
               className="bg-gradient-to-r from-amber-400 to-orange-500 text-black px-6 py-2.5 text-sm font-semibold hover:from-amber-300 hover:to-orange-400"
             >
               Get In Touch
@@ -110,6 +109,7 @@ export function Navbar() {
                   {link.label}
                 </motion.a>
               ))}
+             
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -117,7 +117,7 @@ export function Navbar() {
                 className="mt-6"
               >
                 <a
-                  href="#contact"
+                  href="/contact"
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-orange-500 text-black px-8 py-3 rounded-full font-semibold text-lg min-h-[44px]"
                 >
