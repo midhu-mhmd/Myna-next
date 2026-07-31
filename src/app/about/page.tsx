@@ -70,6 +70,194 @@ function AboutHero() {
   );
 }
 
+function AboutMYNA() {
+  return (
+    <section className="relative bg-[#030303] py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-16 text-center"
+        >
+          <span className="mb-4 inline-block text-sm font-medium tracking-widest text-rose-400 uppercase">
+            Our Journey
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
+            About MYNA
+          </h2>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-4xl mx-auto"
+        >
+          <div className="relative rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-8 md:p-12">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-rose-500/10 rounded-full blur-[100px]" />
+            <div className="relative">
+              <p className="text-lg md:text-xl text-white/70 leading-relaxed space-y-6">
+                <span className="text-white/90 font-medium">
+                  For over 15 years, MYNA has been transforming ideas into compelling visual experiences.
+                </span>{" "}
+                Built on creativity, craftsmanship, and strategic thinking, we have partnered with brands, businesses, institutions, and public campaigns to tell stories that create lasting impact.
+              </p>
+              <p className="text-lg md:text-xl text-white/70 leading-relaxed">
+                At MYNA, we believe every frame has a purpose, every design has a voice, and every story deserves to be told with authenticity. From concept development to final delivery, we combine artistic vision with technical excellence to create meaningful content.
+              </p>
+              <p className="text-lg md:text-xl text-white/70 leading-relaxed">
+                Our expertise spans film editing, advertising, branding, graphic design, digital content creation, podcast production, and complete post-production solutions. Over the years, we have successfully delivered projects across the corporate, government, political, and entertainment sectors, earning the trust of clients through quality, innovation, and commitment.
+              </p>
+              <p className="text-lg md:text-xl text-white/90 font-medium leading-relaxed">
+                As we begin a new chapter in Perumbilavu, MYNA continues its mission of crafting stories that inspire, brands that connect, and experiences that endure.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function SumeshBharathi() {
+  return (
+    <section className="relative bg-[#030303] py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-16 text-center"
+        >
+          <span className="mb-4 inline-block text-sm font-medium tracking-widest text-purple-400 uppercase">
+            Our Founder
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
+            Sumesh Bharathi
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="relative"
+          >
+            <div className="relative aspect-square rounded-3xl overflow-hidden border border-white/10">
+              <img
+                src="/SUMESH BHARATHI.jpeg"
+                alt="Sumesh Bharathi"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-2xl"
+          >
+            <div className="relative rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-8 md:p-12">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-purple-500/10 rounded-full blur-[100px]" />
+              <div className="relative text-lg md:text-xl text-white/70 leading-relaxed space-y-6">
+                <p>
+                  <span className="text-white/90 font-medium">
+                    A designer with over 25 years of experience in the fields of design and branding,
+                  </span>{" "}
+                  he has consistently pushed creative boundaries with a distinctive vision and an unconventional artistic mind. His work has garnered national attention for its originality and innovative approach. As one of the founders of Myna, he has been instrumental in shaping its creative identity and philosophy.
+                </p>
+                <p>
+                  For more than two decades, he has been the creative force behind the branding and campaign designs of numerous candidates who went on to win seats in the Kerala Legislative Assembly, leaving a lasting impact on Kerala's electoral landscape.
+                </p>
+                <p>
+                  In 2023, he was awarded the prestigious Kerala State Film Development Corporation (KSFDC) Fellowship, valued at ₹1.5 crore, for a feature film project. Building on his remarkable journey as a designer and visual storyteller, he is now preparing to make his directorial debut.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SunilPulikkottil() {
+  return (
+    <section className="relative bg-[#030303] py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-16 text-center"
+        >
+          <span className="mb-4 inline-block text-sm font-medium tracking-widest text-blue-400 uppercase">
+            Co-Founder
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
+            Sunil Pulikkottil
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="relative order-2 lg:order-1"
+          >
+            <div className="relative rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-8 md:p-12">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-blue-500/10 rounded-full blur-[100px]" />
+              <div className="relative text-lg md:text-xl text-white/70 leading-relaxed space-y-6">
+                <p>
+                  <span className="text-white/90 font-medium">
+                    An editor whose craft is defined by rhythm, emotion, and visual storytelling,
+                  </span>{" "}
+                  he has built an impressive body of work spanning music videos, documentaries, political campaign films, and commercial advertising. With an instinctive understanding of screen language, he transforms ideas into compelling cinematic experiences that leave a lasting impact.
+                </p>
+                <p>
+                  His award-winning works stand as a testament to his pursuit of creative excellence, earning recognition on prestigious platforms. As the Co-Founder of MYNA, he plays a pivotal role in shaping the studio's creative vision, constantly pushing boundaries and redefining the art of visual communication.
+                </p>
+                <p>
+                  Widely recognized for his mastery in campaign filmmaking and advertising, he seamlessly blends strategy with storytelling, creating films that inspire, influence, and resonate long after the screen fades to black.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="relative order-1 lg:order-2"
+          >
+            <div className="relative aspect-square rounded-3xl overflow-hidden border border-white/10">
+              <img
+                src="/SUNIL PULIKKOTTIL.jpeg"
+                alt="Sunil Pulikkottil"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const CORE_VALUES = [
   {
     title: "Relentless Innovation",
@@ -193,7 +381,9 @@ export default function AboutPage() {
       <Navbar />
 
       <main className="flex-1">
-        <AboutHero />
+        <AboutMYNA />
+        <SumeshBharathi />
+        <SunilPulikkottil />
         <CoreValues />
         <BTSReel />
         <ImpactStats />

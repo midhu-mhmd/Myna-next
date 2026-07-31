@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, AtSign } from "lucide-react";
 
 const Instagram = ({ size = 24, className = "" }: { size?: number, className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -13,6 +13,7 @@ const Linkedin = ({ size = 24, className = "" }: { size?: number, className?: st
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
 );
 import { SERVICES } from "@/lib/constants";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -25,9 +26,9 @@ export function Footer() {
               Ready to Create<br />Something Amazing?
             </h2>
             <p className="text-white/40 mb-8 max-w-md mx-auto">Let&apos;s discuss your next project and bring your vision to life.</p>
-            <a href="mailto:hello@myna.studio" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black px-8 py-3.5 text-base font-semibold hover:from-amber-300 hover:to-orange-400 transition-all shadow-lg shadow-amber-500/20 min-h-[44px]">
+            <a href="mailto:mynaadsandfilms@gmail.com" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black px-8 py-3.5 text-base font-semibold hover:from-amber-300 hover:to-orange-400 transition-all shadow-lg shadow-amber-500/20 min-h-[44px]">
               <Mail size={18} />
-              hello@myna.studio
+              mynaadsandfilms@gmail.com
             </a>
           </motion.div>
         </div>
@@ -39,16 +40,23 @@ export function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
             {/* Brand */}
             <div className="col-span-2 md:col-span-1">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
-                  <span className="text-black font-bold text-sm">M</span>
-                </div>
-                <span className="text-lg font-bold text-white">Myna</span>
-              </div>
+              <a href="#" className="relative z-10 block h-10 w-32 md:w-40 mb-4 group">
+                <Image
+                  src="/myna-logo.png"
+                  alt="Myna Logo"
+                  fill
+                  className="object-contain object-left"
+                />
+              </a>
               <p className="text-sm text-white/40 mb-4 max-w-[200px]">A full-service media production studio crafting stories that move.</p>
               <div className="flex gap-3">
-                {[Instagram, Youtube, Linkedin].map((Icon, i) => (
-                  <a key={i} href="#" className="h-9 w-9 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-amber-400 hover:border-amber-400/30 transition-colors min-h-[44px] min-w-[44px]">
+                {[
+                  { Icon: Instagram, href: "https://instagram.com/mynaads_" },
+                  { Icon: AtSign, href: "https://threads.net/@mynaads_" },
+                  { Icon: Youtube, href: "#" },
+                  { Icon: Linkedin, href: "#" }
+                ].map(({ Icon, href }, i) => (
+                  <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-amber-400 hover:border-amber-400/30 transition-colors min-h-[44px] min-w-[44px]">
                     <Icon size={16} />
                   </a>
                 ))}
@@ -70,8 +78,8 @@ export function Footer() {
 
           {/* Contact row */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 py-6 border-t border-white/[0.04] text-xs text-white/30">
-            <span className="flex items-center gap-1.5"><Phone size={12} /> +91 98765 43210</span>
-            <span className="flex items-center gap-1.5"><Mail size={12} /> hello@myna.studio</span>
+            <span className="flex items-center gap-1.5"><Phone size={12} /> +91 95264 79579</span>
+            <span className="flex items-center gap-1.5"><Mail size={12} /> mynaadsandfilms@gmail.com</span>
             <span className="flex items-center gap-1.5"><MapPin size={12} /> Kerala, India</span>
           </div>
 

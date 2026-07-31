@@ -73,7 +73,7 @@ function ContactSection() {
                 </div>
                 <div>
                   <h4 className="text-lg font-medium text-white">Email Us</h4>
-                  <a href="mailto:hello@myna.com" className="text-white/60 hover:text-amber-400 transition-colors">hello@myna.com</a>
+                  <a href="mailto:mynaadsandfilms@gmail.com" className="text-white/60 hover:text-amber-400 transition-colors">mynaadsandfilms@gmail.com</a>
                 </div>
               </div>
 
@@ -83,7 +83,7 @@ function ContactSection() {
                 </div>
                 <div>
                   <h4 className="text-lg font-medium text-white">Call Us</h4>
-                  <a href="tel:+919876543210" className="text-white/60 hover:text-amber-400 transition-colors">+91 98765 43210</a>
+                  <a href="tel:+919526479579" className="text-white/60 hover:text-amber-400 transition-colors">+91 95264 79579</a>
                 </div>
               </div>
 

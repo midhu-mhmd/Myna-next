@@ -20,7 +20,7 @@ function GoldSphere({ position, size = 1 }: { position: [number, number, number]
       <mesh ref={meshRef} position={position}>
         <dodecahedronGeometry args={[size, 0]} />
         <MeshDistortMaterial
-          color="#F59E0B"
+          color="#f9b615"
           metalness={0.9}
           roughness={0.15}
           distort={0.2}
@@ -88,16 +88,16 @@ function Scene() {
     <>
       <ambientLight intensity={0.3} />
       <directionalLight position={[5, 5, 5]} intensity={0.8} color="#FFF7ED" />
-      <pointLight position={[-3, 2, -2]} intensity={0.6} color="#F59E0B" />
-      <pointLight position={[3, -2, 2]} intensity={0.4} color="#EA580C" />
+      <pointLight position={[-3, 2, -2]} intensity={0.6} color="#f9b615" />
+      <pointLight position={[3, -2, 2]} intensity={0.4} color="#e09f05" />
 
       <MouseParallax>
         <GoldSphere position={[-1.8, 0.5, 0]} size={0.7} />
         <GoldSphere position={[2.2, -0.3, -1]} size={0.5} />
         <GlassTorus position={[0.5, 0.8, -0.5]} />
 
-        <SmallOrb position={[-2.5, -1, 1]} color="#F59E0B" size={0.12} />
-        <SmallOrb position={[1.5, 1.5, 0.5]} color="#EA580C" size={0.1} />
+        <SmallOrb position={[-2.5, -1, 1]} color="#f9b615" size={0.12} />
+        <SmallOrb position={[1.5, 1.5, 0.5]} color="#e09f05" size={0.1} />
         <SmallOrb position={[3, 0.5, -0.5]} color="#8B5CF6" size={0.08} />
         <SmallOrb position={[-1, -1.5, 0.8]} color="#10B981" size={0.1} />
         <SmallOrb position={[0, 2, -1]} color="#EF4444" size={0.06} />

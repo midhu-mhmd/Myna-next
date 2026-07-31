@@ -7,7 +7,7 @@ export const SERVICES = [
     tagline: "Capturing moments that tell your story",
     icon: Camera,
     color: "from-amber-500/20 to-orange-600/20",
-    accent: "#F59E0B",
+    accent: "#f9b615",
     items: [
       "Product Photography",
       "Modeling Photography",
