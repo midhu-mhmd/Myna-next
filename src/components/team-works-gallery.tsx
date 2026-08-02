@@ -141,7 +141,7 @@ export function TeamWorksGallery({ teamWork }: { teamWork: TeamWork[] }) {
               {team.images.map((image, index) => (
                 <div
                   key={`${team.team}-${index}`}
-                  className="group relative min-w-65 flex-1 snap-start overflow-hidden rounded-[1.5rem] border border-white/8 bg-[#0b0b0b] md:min-w-80 xl:min-w-90"
+                  className="group relative min-w-[220px] flex-1 snap-start overflow-hidden rounded-[1.5rem] border border-white/8 bg-[#0b0b0b] md:min-w-[320px] xl:min-w-[380px]"
                 >
                   <div className="relative aspect-4/5 overflow-hidden">
                     <Image

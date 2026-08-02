@@ -3,10 +3,10 @@
 import { useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, MeshDistortMaterial, MeshTransmissionMaterial } from "@react-three/drei";
-import * as THREE from "three";
+import { Group, MathUtils, Mesh } from "three";
 
 function GoldSphere({ position, size = 1 }: { position: [number, number, number]; size?: number }) {
-  const meshRef = useRef<THREE.Mesh>(null);
+  const meshRef = useRef<Mesh>(null);
 
   useFrame((state) => {
     if (!meshRef.current) return;
@@ -32,7 +32,7 @@ function GoldSphere({ position, size = 1 }: { position: [number, number, number]
 }
 
 function GlassTorus({ position }: { position: [number, number, number] }) {
-  const meshRef = useRef<THREE.Mesh>(null);
+  const meshRef = useRef<Mesh>(null);
 
   useFrame((state) => {
     if (!meshRef.current) return;
@@ -71,13 +71,13 @@ function SmallOrb({ position, color, size = 0.15 }: { position: [number, number,
 }
 
 function MouseParallax({ children }: { children: React.ReactNode }) {
-  const groupRef = useRef<THREE.Group>(null);
+  const groupRef = useRef<Group>(null);
   const { pointer } = useThree();
 
   useFrame(() => {
     if (!groupRef.current) return;
-    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, pointer.x * 0.15, 0.05);
-    groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, -pointer.y * 0.1, 0.05);
+    groupRef.current.rotation.y = MathUtils.lerp(groupRef.current.rotation.y, pointer.x * 0.15, 0.05);
+    groupRef.current.rotation.x = MathUtils.lerp(groupRef.current.rotation.x, -pointer.y * 0.1, 0.05);
   });
 
   return <group ref={groupRef}>{children}</group>;

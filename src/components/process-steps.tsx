@@ -14,7 +14,7 @@ export function ProcessSteps() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
           {/* Connecting line (desktop) */}
-          <div className="hidden lg:block absolute top-12 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="hidden lg:block absolute top-12 left-[12.5%] right-[12.5%] h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
 
           {PROCESS_STEPS.map((step, i) => (
             <motion.div
@@ -26,12 +26,12 @@ export function ProcessSteps() {
               className="relative text-center"
             >
               {/* Step number */}
-              <div className="relative z-10 mx-auto mb-5 h-14 w-14 rounded-2xl bg-gradient-to-br from-amber-400/15 to-orange-500/10 border border-amber-400/20 flex items-center justify-center">
+              <div className="relative z-10 mx-auto mb-5 h-14 w-14 rounded-2xl bg-linear-to-br from-amber-400/15 to-orange-500/10 border border-amber-400/20 flex items-center justify-center">
                 <span className="text-lg font-bold text-amber-400">{step.step}</span>
               </div>
 
               <h3 className="text-lg font-semibold text-white mb-2">{step.title}</h3>
-              <p className="text-sm text-white/40 leading-relaxed max-w-[250px] mx-auto">{step.description}</p>
+              <p className="text-sm text-white/40 leading-relaxed max-w-62.5 mx-auto">{step.description}</p>
             </motion.div>
           ))}
         </div>

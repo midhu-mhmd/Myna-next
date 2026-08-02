@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { NAV_LINKS } from "@/lib/constants";
 import { MagneticButton } from "./magnetic-button";
 
@@ -12,49 +13,55 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
       document.body.style.overflow = "";
-    }
-    return () => { document.body.style.overflow = ""; };
+    };
   }, [mobileOpen]);
 
   return (
     <>
       <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-            ? "bg-[#f9b615] py-3 shadow-md"
-            : "bg-transparent py-5"
-          }`}
+        className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 transition-all duration-300"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8">
-          <a href="#" className="relative z-10 block h-10 w-32 md:w-40 group">
+        <div
+          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 sm:px-6 py-2 sm:py-3 transition-all duration-300 ${
+            scrolled
+              ? "bg-zinc-950/80 backdrop-blur-md border border-white/10 shadow-2xl shadow-black/50"
+              : "bg-transparent border border-transparent"
+          }`}
+        >
+          {/* Logo with high-contrast drop-shadow/glow for dark mode */}
+          <Link href="/" className="relative block h-10 w-28 sm:w-40 transition-opacity hover:opacity-80">
             <Image
               src="/myna-logo.png"
               alt="Myna Logo"
               fill
-              className="object-contain object-left"
+              sizes="(min-width: 640px) 10rem, 8rem"
+              className="object-contain object-left drop-shadow-[0_0_12px_rgba(255,255,255,0.7)] brightness-125 contrast-125"
               priority
             />
-          </a>
+          </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          {/* Desktop Navigation Pill */}
+          <nav
+            className="hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-white/3 px-3 py-1.5 backdrop-blur-md"
+            aria-label="Main navigation"
+          >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2 text-sm transition-colors rounded-full ${scrolled ? "text-black/70 hover:text-black hover:bg-black/10" : "text-white/60 hover:text-amber-400 hover:bg-amber-400/10"}`}
+                className="px-4 py-1.5 text-xs uppercase tracking-wider font-medium text-zinc-400 hover:text-white hover:bg-white/10 rounded-full transition-all duration-200"
               >
                 {link.label}
               </a>
@@ -65,25 +72,28 @@ export function Navbar() {
           <div className="hidden md:block">
             <MagneticButton
               href="/contact"
-              className={`px-6 py-2.5 text-sm font-semibold transition-all ${scrolled ? "bg-black text-white hover:bg-black/80" : "bg-gradient-to-r from-amber-400 to-orange-500 text-black hover:from-amber-300 hover:to-orange-400"}`}
+              className="relative group overflow-hidden rounded-full bg-linear-to-r from-amber-400 to-orange-500 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-black transition-all hover:shadow-[0_0_20px_rgba(251,191,36,0.3)] hover:scale-[1.02] active:scale-95"
             >
-              Get In Touch
+              <span className="relative z-10 flex items-center gap-1.5">
+                Get In Touch
+                <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
             </MagneticButton>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`md:hidden relative z-10 p-2 min-h-[44px] min-w-[44px] flex items-center justify-center ${scrolled ? "text-black" : "text-white"}`}
+            className="md:hidden relative z-10 p-3 text-white hover:text-amber-400 transition-colors focus:outline-none"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </motion.header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Modern Glassmorphic Mobile Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -91,39 +101,47 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[#f9b615] md:hidden"
+            className="fixed inset-0 z-40 bg-zinc-950/95 backdrop-blur-xl flex flex-col justify-between p-8 md:hidden"
           >
-            <nav className="flex flex-col items-center justify-center h-full gap-2" aria-label="Mobile navigation">
-              {NAV_LINKS.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ delay: i * 0.08, duration: 0.3 }}
-                  className="text-3xl font-semibold text-black/80 hover:text-black transition-colors py-3 min-h-[44px]"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-             
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: NAV_LINKS.length * 0.08 }}
-                className="mt-6"
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+            <div className="pt-20 flex flex-col gap-6">
+              <span className="text-xs uppercase tracking-widest text-zinc-500 font-semibold">
+                Navigation
+              </span>
+              <nav className="flex flex-col gap-4" aria-label="Mobile navigation">
+                {NAV_LINKS.map((link, i) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ delay: i * 0.05, duration: 0.3 }}
+                    className="text-4xl font-light tracking-tight text-zinc-200 hover:text-amber-400 transition-colors flex items-center justify-between group"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowUpRight size={24} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-amber-400" />
+                  </motion.a>
+                ))}
+              </nav>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: NAV_LINKS.length * 0.05 + 0.1 }}
+              className="flex flex-col gap-4 pt-8 border-t border-white/10 relative z-10"
+            >
+              <a
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="w-full text-center bg-linear-to-r from-amber-400 to-orange-500 text-black py-4 rounded-full font-semibold text-sm uppercase tracking-wider transition-transform active:scale-95 shadow-lg shadow-amber-500/20"
               >
-                <a
-                  href="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center bg-black text-white px-8 py-3 rounded-full font-semibold text-lg min-h-[44px]"
-                >
-                  Get In Touch
-                </a>
-              </motion.div>
-            </nav>
+                Get In Touch
+              </a>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
