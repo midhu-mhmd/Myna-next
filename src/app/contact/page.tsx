@@ -38,14 +38,42 @@ function ContactSection() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      alert("Web3Forms Access Key is missing. Please add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY to your .env.local file.");
+      return;
+    }
+
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
+    
+    const formData = new FormData(e.currentTarget);
+    formData.append("access_key", accessKey);
+    formData.append("subject", "New Contact from Myna Website");
+    formData.append("from_name", "Myna Website Form");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setSuccess(true);
+      } else {
+        console.error("Web3Forms Error:", data);
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Submission Error:", error);
+      alert("Something went wrong. Please check your internet connection and try again.");
+    } finally {
       setLoading(false);
-      setSuccess(true);
-    }, 1500);
+    }
   };
 
   return (
@@ -177,6 +205,7 @@ function ContactSection() {
                       </label>
                       <input
                         id="firstName"
+                        name="First Name"
                         required
                         type="text"
                         className="w-full rounded-xl border border-white/10 bg-white/3 px-4 py-3.5 text-white outline-none transition-all placeholder:text-zinc-600 focus:border-amber-400/50 focus:bg-white/5"
@@ -189,6 +218,7 @@ function ContactSection() {
                       </label>
                       <input
                         id="lastName"
+                        name="Last Name"
                         required
                         type="text"
                         className="w-full rounded-xl border border-white/10 bg-white/3 px-4 py-3.5 text-white outline-none transition-all placeholder:text-zinc-600 focus:border-amber-400/50 focus:bg-white/5"
@@ -203,6 +233,7 @@ function ContactSection() {
                     </label>
                     <input
                       id="email"
+                      name="Email"
                       required
                       type="email"
                       className="w-full rounded-xl border border-white/10 bg-white/3 px-4 py-3.5 text-white outline-none transition-all placeholder:text-zinc-600 focus:border-amber-400/50 focus:bg-white/5"
@@ -216,6 +247,7 @@ function ContactSection() {
                     </label>
                     <select
                       id="service"
+                      name="Service"
                       className="w-full rounded-xl border border-white/10 bg-white/3 px-4 py-3.5 text-white outline-none transition-all focus:border-amber-400/50 focus:bg-white/5 appearance-none"
                     >
                       <option value="photography" className="bg-zinc-900">Photography</option>
@@ -232,6 +264,7 @@ function ContactSection() {
                     </label>
                     <textarea
                       id="message"
+                      name="Message"
                       required
                       rows={4}
                       className="w-full resize-none rounded-xl border border-white/10 bg-white/3 px-4 py-3.5 text-white outline-none transition-all placeholder:text-zinc-600 focus:border-amber-400/50 focus:bg-white/5"

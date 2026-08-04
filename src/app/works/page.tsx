@@ -33,7 +33,41 @@ function getTeamWork(): TeamWork[] {
       };
     })
     .filter((team) => team.images.length > 0)
-    .sort((a, b) => a.team.localeCompare(b.team));
+    .sort((a, b) => {
+      // Define the exact sort order required by the user
+      const customOrder = [
+        "siddheeq", // T. Siddique
+        "Ramesh Pisharody", // Ramesh Pishu
+        "muhsin", // Muhssin
+        "balram", // V. T. Balram
+        "sandheep", // Sandeep Varrior
+        "abijith", // K. M. Abhijith
+        "chamakkala", // Chamakkala
+        "praveen", // Praveen Kumar
+        "aaryadan", // Aaryadan
+        "priyanga gandhi", // Priyanka
+        "rahul", // Rahul Mankootaththil
+        "rahul gandhi", // Rahul Gandhi
+        "shafi", // Shafi Parambil
+        "sunil" // Sunil Kumar
+      ];
+      
+      const indexA = customOrder.indexOf(a.team);
+      const indexB = customOrder.indexOf(b.team);
+      
+      // If both items are in the custom order, sort by their index
+      if (indexA !== -1 && indexB !== -1) {
+        return indexA - indexB;
+      }
+      
+      // If only a is in the custom order, it comes first
+      if (indexA !== -1) return -1;
+      // If only b is in the custom order, it comes first
+      if (indexB !== -1) return 1;
+      
+      // For any other folders (not in the list), sort them alphabetically at the end
+      return a.team.localeCompare(b.team);
+    });
 }
 
 // Reusable Glassmorphic Pill Badge (Matching the Homepage)

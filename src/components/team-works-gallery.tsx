@@ -79,7 +79,25 @@ export function TeamWorksGallery({ teamWork }: { teamWork: TeamWork[] }) {
                 Team
               </p>
               <h3 className="mt-2 text-2xl font-bold text-white md:text-3xl">
-                {team.team}
+                {(() => {
+                  const displayNames: Record<string, string> = {
+                    "siddheeq": "T. Siddique",
+                    "Ramesh Pisharody": "Ramesh Pishu",
+                    "muhsin": "Muhssin",
+                    "balram": "V. T. Balram",
+                    "sandheep": "Sandeep Varrior",
+                    "abijith": "K. M. Abhijith",
+                    "chamakkala": "Chamakkala",
+                    "praveen": "Praveen Kumar",
+                    "aaryadan": "Aaryadan",
+                    "priyanga gandhi": "Priyanka",
+                    "rahul": "Rahul Mankootaththil",
+                    "rahul gandhi": "Rahul Gandhi",
+                    "shafi": "Shafi Parambil",
+                    "sunil": "Sunil Kumar"
+                  };
+                  return displayNames[team.team] || team.team;
+                })()}
               </h3>
             </div>
 
