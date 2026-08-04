@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, AtSign, ArrowUpRight } from "lucide-react";
 import { SERVICES } from "@/lib/constants";
 import Image from "next/image";
@@ -23,8 +20,7 @@ export function Footer() {
       {/* CTA Banner */}
       <div className="relative z-10 py-24 md:py-32 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-5 md:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-amber-400 backdrop-blur-md">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-amber-400 backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
               Let's Collaborate
             </div>
@@ -47,9 +43,8 @@ export function Footer() {
               <Mail size={18} />
               mynaadsandfilms@gmail.com
             </a>
-          </motion.div>
+          </div>
         </div>
-      </div>
 
       {/* Footer Links Grid */}
       <div className="relative z-10 py-16">
@@ -58,14 +53,22 @@ export function Footer() {
             
             {/* Brand info */}
             <div className="col-span-2 md:col-span-2">
-              {/* Logo with high-contrast drop-shadow for dark mode */}
-              <Link href="/" className="relative block h-10 w-36 md:w-44 mb-6 group">
+              {/* Logo */}
+              <Link
+                href="/"
+                className="group relative isolate mb-6 inline-flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-500 ease-out hover:scale-[1.04] md:h-12 md:w-12"
+                aria-label="Myna home"
+              >
+                {/* Outer soft ambient glow */}
+                <span className="absolute inset-[-44%] -z-10 rounded-full bg-[radial-gradient(circle,_rgba(249,182,21,0.22)_0%,_rgba(251,199,69,0.10)_40%,_transparent_72%)] opacity-80 blur-2xl mix-blend-screen transition-opacity duration-500 ease-out group-hover:opacity-100 md:inset-[-50%]" />
+                {/* Inner concentrated glow for depth */}
+                <span className="absolute inset-[-18%] -z-10 rounded-full bg-[radial-gradient(circle,_rgba(249,182,21,0.18)_0%,_rgba(251,191,36,0.06)_60%,_transparent_100%)] opacity-90 blur-lg mix-blend-screen transition-opacity duration-500 ease-out group-hover:opacity-100 md:inset-[-22%]" />
                 <Image
                   src="/myna-logo.png"
                   alt="Myna Logo"
                   fill
-                  sizes="(min-width: 768px) 11rem, 9rem"
-                  className="object-contain object-left drop-shadow-[0_0_12px_rgba(255,255,255,0.7)] brightness-125 contrast-125"
+                  sizes="(max-width: 768px) 2.5rem, 3rem"
+                  className="relative object-contain object-center brightness-[1.25] contrast-[1.15] saturate-[1.08] drop-shadow-[0_0_6px_rgba(249,182,21,0.15)] transition-[filter] duration-500 ease-out group-hover:brightness-[1.32] group-hover:drop-shadow-[0_0_10px_rgba(249,182,21,0.22)]"
                 />
               </Link>
               
