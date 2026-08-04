@@ -13,7 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Myna Organisation | Media Production Studio",
+  title: {
+    default: "Myna Media Production Studio",
+    template: "%s | Myna Media Production",
+  },
   description:
     "Myna is a full-service media production studio offering Photography, Podcast Production, Video Production, and Graphic Design. We create stories that move.",
   keywords: [
@@ -27,7 +30,10 @@ export const metadata: Metadata = {
     "Kerala",
   ],
   openGraph: {
-    title: "Myna Organisation | Media Production Studio",
+    title: {
+      default: "Myna Media Production Studio",
+      template: "%s | Myna Media Production",
+    },
     description:
       "Photography · Podcast · Video · Design — We create stories that move.",
     type: "website",

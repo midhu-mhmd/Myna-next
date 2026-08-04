@@ -28,11 +28,13 @@ export function TeamWorksGallery({ teamWork }: { teamWork: TeamWork[] }) {
         const maxScrollLeft = gallery.scrollWidth - gallery.clientWidth;
         if (maxScrollLeft <= 0) return;
 
-        const nextPosition =
-          gallery.scrollLeft >= maxScrollLeft ? 0 : gallery.scrollLeft + 1;
+        // Stop auto-scrolling if we've reached the end
+        if (gallery.scrollLeft >= maxScrollLeft - 1) {
+          return;
+        }
 
         gallery.scrollTo({
-          left: nextPosition,
+          left: gallery.scrollLeft + 1,
           behavior: "auto",
         });
       });
@@ -75,29 +77,34 @@ export function TeamWorksGallery({ teamWork }: { teamWork: TeamWork[] }) {
         >
           <div className="flex flex-col gap-3 border-b border-white/10 bg-linear-to-r from-amber-500/10 via-white/1 to-emerald-500/10 px-5 py-5 md:flex-row md:items-center md:justify-between md:px-8">
             <div>
-              <p className="text-xs font-medium tracking-[0.22em] text-amber-400 uppercase">
-                Team
-              </p>
               <h3 className="mt-2 text-2xl font-bold text-white md:text-3xl">
-                {(() => {
-                  const displayNames: Record<string, string> = {
-                    "siddheeq": "T. Siddique",
-                    "Ramesh Pisharody": "Ramesh Pishu",
-                    "muhsin": "Muhssin",
-                    "balram": "V. T. Balram",
-                    "sandheep": "Sandeep Varrior",
-                    "abijith": "K. M. Abhijith",
-                    "chamakkala": "Chamakkala",
-                    "praveen": "Praveen Kumar",
-                    "aaryadan": "Aaryadan",
-                    "priyanga gandhi": "Priyanka",
-                    "rahul": "Rahul Mankootaththil",
-                    "rahul gandhi": "Rahul Gandhi",
-                    "shafi": "Shafi Parambil",
-                    "sunil": "Sunil Kumar"
-                  };
-                  return displayNames[team.team] || team.team;
-                })()}
+                {team.team === "siddheeq"
+                  ? "T. Siddique"
+                  : team.team === "muhsin"
+                  ? "Muhammed Muhsin"
+                  : team.team === "balram"
+                  ? "V. T. Balram"
+                  : team.team === "sandheep"
+                  ? "Sandeep Varier"
+                  : team.team === "abijith"
+                  ? "K.M. Abhijith"
+                  : team.team === "chamakkala"
+                  ? "Jyothikumar Chamakkala"
+                  : team.team === "praveen"
+                  ? "K. Praveen Kumar"
+                  : team.team === "aaryadan"
+                  ? "Aryadan Muhammed"
+                  : team.team === "priyanga gandhi"
+                  ? "Priyanka Gandhi"
+                  : team.team === "rahul"
+                  ? "Rahul Mamkootathil"
+                  : team.team === "rahul gandhi"
+                  ? "Rahul Gandhi"
+                  : team.team === "shafi"
+                  ? "Shafi Parambil"
+                  : team.team === "sunil"
+                  ? "V. S. Sunil Kumar"
+                  : team.team}
               </h3>
             </div>
 

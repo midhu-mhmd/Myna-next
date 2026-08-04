@@ -6,11 +6,41 @@ import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { Footer } from "@/components/footer";
 import { MobileCTA } from "@/components/mobile-cta";
 import { TeamWorksGallery } from "@/components/team-works-gallery";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Our Works",
+  description: "Explore the portfolio and creative projects of Myna Media Production Studio.",
+};
 
 type TeamWork = {
   team: string;
   images: string[];
 };
+
+const ELECTION_WORKS_ORDER = [
+  "siddheeq",
+  "Ramesh Pisharody",
+  "muhsin",
+  "balram",
+  "sandheep",
+  "abijith",
+  "chamakkala",
+  "praveen",
+  "aaryadan",
+  "priyanga gandhi",
+  "rahul",
+  "rahul gandhi",
+  "shafi",
+  "sunil",
+  "galaxy",
+  "Saras mela",
+  "Doora",
+  "siniq life",
+  "thapasya",
+  "Majastic",
+  "Housat"
+];
 
 function getTeamWork(): TeamWork[] {
   const publicDir = path.join(process.cwd(), "public");
@@ -34,38 +64,21 @@ function getTeamWork(): TeamWork[] {
     })
     .filter((team) => team.images.length > 0)
     .sort((a, b) => {
-      // Define the exact sort order required by the user
-      const customOrder = [
-        "siddheeq", // T. Siddique
-        "Ramesh Pisharody", // Ramesh Pishu
-        "muhsin", // Muhssin
-        "balram", // V. T. Balram
-        "sandheep", // Sandeep Varrior
-        "abijith", // K. M. Abhijith
-        "chamakkala", // Chamakkala
-        "praveen", // Praveen Kumar
-        "aaryadan", // Aaryadan
-        "priyanga gandhi", // Priyanka
-        "rahul", // Rahul Mankootaththil
-        "rahul gandhi", // Rahul Gandhi
-        "shafi", // Shafi Parambil
-        "sunil" // Sunil Kumar
-      ];
+      const indexA = ELECTION_WORKS_ORDER.indexOf(a.team);
+      const indexB = ELECTION_WORKS_ORDER.indexOf(b.team);
       
-      const indexA = customOrder.indexOf(a.team);
-      const indexB = customOrder.indexOf(b.team);
-      
-      // If both items are in the custom order, sort by their index
+      // If both are in the specific list, sort by the specific list order
       if (indexA !== -1 && indexB !== -1) {
         return indexA - indexB;
       }
       
-      // If only a is in the custom order, it comes first
+      // If only A is in the specific list, A comes first
       if (indexA !== -1) return -1;
-      // If only b is in the custom order, it comes first
+      
+      // If only B is in the specific list, B comes first
       if (indexB !== -1) return 1;
       
-      // For any other folders (not in the list), sort them alphabetically at the end
+      // If neither is in the list, keep original alphabetical sorting
       return a.team.localeCompare(b.team);
     });
 }
@@ -111,7 +124,7 @@ export default function WorksPage() {
               </h1>
               <p className="mx-auto max-w-2xl text-lg font-light leading-relaxed text-zinc-400 md:text-xl">
                 A gallery of the visual stories and creative deliverables
-                produced by each team in our studio.
+                produced by each studio group in our studio.
               </p>
             </div>
           </div>
@@ -124,13 +137,13 @@ export default function WorksPage() {
             {/* Header row with border separation */}
             <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
               <div>
-                <SectionBadge label="Team Portfolio" />
+                <SectionBadge label="Portfolio" />
                 <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
-                  Creative work by team
+                  Creative work
                 </h2>
               </div>
               <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-400 backdrop-blur-md">
-                {teamWork.length} teams
+                {teamWork.length} portfolios
               </span>
             </div>
 
