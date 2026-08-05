@@ -2,6 +2,36 @@ import { Camera, Mic, Video, Palette } from "lucide-react";
 
 export const SERVICES = [
   {
+    id: "video",
+    title: "Video Production",
+    tagline: "Motion pictures that move audiences",
+    icon: Video,
+    color: "from-rose-500/20 to-red-600/20",
+    accent: "#EF4444",
+    items: [
+      "Video Editing",
+      "Motion Graphics",
+      "Color Grading (DI)",
+      "Corporate Videos",
+      "Advertisement Films",
+      "Reels & Short-Form Content",
+    ],
+  },
+  {
+    id: "design",
+    title: "Graphic Design",
+    tagline: "Visual identity that stands out",
+    icon: Palette,
+    color: "from-emerald-500/20 to-teal-600/20",
+    accent: "#10B981",
+    items: [
+      "Branding & Visual Identity",
+      "Social Media Creatives",
+      "Print Design",
+      "Publicity Design",
+    ],
+  },
+  {
     id: "photography",
     title: "Photography",
     tagline: "Capturing moments that tell your story",
@@ -31,36 +61,6 @@ export const SERVICES = [
       "Multi-Camera Recording",
       "Professional Lighting Setup",
       "Live Streaming Setup",
-    ],
-  },
-  {
-    id: "video",
-    title: "Video Production",
-    tagline: "Motion pictures that move audiences",
-    icon: Video,
-    color: "from-rose-500/20 to-red-600/20",
-    accent: "#EF4444",
-    items: [
-      "Video Editing",
-      "Motion Graphics",
-      "Color Grading (DI)",
-      "Corporate Videos",
-      "Advertisement Films",
-      "Reels & Short-Form Content",
-    ],
-  },
-  {
-    id: "design",
-    title: "Graphic Design",
-    tagline: "Visual identity that stands out",
-    icon: Palette,
-    color: "from-emerald-500/20 to-teal-600/20",
-    accent: "#10B981",
-    items: [
-      "Branding & Visual Identity",
-      "Social Media Creatives",
-      "Print Design",
-      "Publicity Design",
     ],
   },
 ] as const;

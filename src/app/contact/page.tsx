@@ -250,10 +250,10 @@ function ContactSection() {
                       name="Service"
                       className="w-full rounded-xl border border-white/10 bg-white/3 px-4 py-3.5 text-white outline-none transition-all focus:border-amber-400/50 focus:bg-white/5 appearance-none"
                     >
-                      <option value="photography" className="bg-zinc-900">Photography</option>
                       <option value="video" className="bg-zinc-900">Video Production</option>
-                      <option value="podcast" className="bg-zinc-900">Podcast Services</option>
                       <option value="design" className="bg-zinc-900">Graphic Design</option>
+                      <option value="photography" className="bg-zinc-900">Photography</option>
+                      <option value="podcast" className="bg-zinc-900">Podcast Services</option>
                       <option value="other" className="bg-zinc-900">Other</option>
                     </select>
                   </div>

@@ -7,7 +7,11 @@ import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { Footer } from "@/components/footer";
 import { MobileCTA } from "@/components/mobile-cta";
 import { ClientGallery } from "@/components/client-gallery";
-import { getAllClientWorks, getClientBySlug } from "@/lib/works-data";
+import {
+  getAllClientWorks,
+  getClientBySlug,
+  getClientGalleryImages,
+} from "@/lib/works-data";
 import { ArrowLeft, Images } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -80,7 +84,7 @@ export default async function ClientWorkPage({ params }: PageProps) {
           </div>
 
           {/* Subtle Grid Overlay */}
-          <div className="absolute inset-0 z-[1] bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-size-[24px_24px] pointer-events-none" />
+          <div className="absolute inset-0 z-1 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-size-[24px_24px] pointer-events-none" />
 
           <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8 pb-16 md:pb-24 pt-12 md:pt-20">
             {/* Back button */}
@@ -111,10 +115,10 @@ export default async function ClientWorkPage({ params }: PageProps) {
         </section>
 
         {/* Gallery Section */}
-        <section className="relative z-10 py-12 md:py-20">
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <section className="relative z-10 py-12 md:py-20 w-full overflow-hidden">
+          <div className="w-full px-2 sm:px-4 md:px-6">
             {/* Section header */}
-            <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
+            <div className="mx-auto max-w-7xl mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10 px-3 md:px-2">
               <div>
                 <SectionBadge label="Gallery" />
                 <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
@@ -128,7 +132,7 @@ export default async function ClientWorkPage({ params }: PageProps) {
 
             {/* Client Gallery with Lightbox */}
             <ClientGallery
-              images={client.images}
+              images={getClientGalleryImages(client)}
               clientName={client.displayName}
             />
           </div>

@@ -40,8 +40,8 @@ const DISPLAY_NAME_MAP: Record<string, string> = {
   "Ramesh Pisharody": "Ramesh Pisharody",
 };
 
-/** Explicit ordering — clients listed here appear first, in this order. */
-const CLIENT_ORDER = [
+/** Explicit ordering for Election Works */
+export const ELECTION_WORKS_ORDER = [
   "siddheeq",
   "Ramesh Pisharody",
   "muhsin",
@@ -56,12 +56,14 @@ const CLIENT_ORDER = [
   "rahul gandhi",
   "shafi",
   "sunil",
+];
+
+/** Explicit ordering for Commercial Works */
+export const COMMERCIAL_WORKS_ORDER = [
   "galaxy",
-  "Saras mela",
   "Doora",
   "siniq life",
   "thapasya",
-  "Majastic",
   "Housat",
 ];
 
@@ -79,11 +81,11 @@ const COVER_OVERRIDES: Record<string, string> = {
   praveen: "/praveen/photo_2026-07-31_15-37-07.jpg",
   "priyanga gandhi": "/priyanga gandhi/photo_2026-07-31_15-41-30.jpg",
   "siniq life": "/siniq life/photo_2026-07-31_15-24-12.jpg",
-    aaryadan: "/aaryadan/photo_2026-07-31_15-35-47.jpg",
-    rahul: "/rahul/photo_2026-07-31_15-34-12.jpg",
-    "rahul gandhi": "/rahul gandhi/photo_2026-07-31_15-40-11.jpg",
-    sunil: "/sunil/photo_2026-07-31_15-47-07.jpg",
-    Doora: "/Doora/photo_2026-07-30_10-48-41.jpg",
+  aaryadan: "/aaryadan/photo_2026-07-31_15-35-47.jpg",
+  rahul: "/rahul/photo_2026-07-31_15-34-12.jpg",
+  "rahul gandhi": "/rahul gandhi/photo_2026-07-31_15-40-11.jpg",
+  sunil: "/sunil/photo_2026-07-31_15-47-07.jpg",
+  Doora: "/Doora/photo_2026-07-30_10-48-41.jpg",
 };
 
 /** Folders in /public that are NOT client work folders */
@@ -108,10 +110,9 @@ export function getDisplayName(folderName: string): string {
 const IMAGE_RE = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
 
 /**
- * Reads the public/ directory and returns structured data for every
- * client work folder. Results are sorted by CLIENT_ORDER, then alphabetically.
+ * Helper to fetch and parse client folders
  */
-export function getAllClientWorks(): ClientWork[] {
+function fetchAllParsedWorks(): ClientWork[] {
   const publicDir = path.join(process.cwd(), "public");
 
   return fs
@@ -136,15 +137,34 @@ export function getAllClientWorks(): ClientWork[] {
         coverImage: COVER_OVERRIDES[entry.name] ?? images[0] ?? "",
       };
     })
-    .filter((c) => c.images.length > 0)
-    .sort((a, b) => {
-      const iA = CLIENT_ORDER.indexOf(a.folder);
-      const iB = CLIENT_ORDER.indexOf(b.folder);
-      if (iA !== -1 && iB !== -1) return iA - iB;
-      if (iA !== -1) return -1;
-      if (iB !== -1) return 1;
-      return a.folder.localeCompare(b.folder);
-    });
+    .filter((c) => c.images.length > 0);
+}
+
+/**
+ * Returns Election Works sorted by ELECTION_WORKS_ORDER
+ */
+export function getElectionWorks(): ClientWork[] {
+  const allWorks = fetchAllParsedWorks();
+  return ELECTION_WORKS_ORDER.map((folderName) =>
+    allWorks.find((w) => w.folder === folderName)
+  ).filter((w): w is ClientWork => w !== undefined);
+}
+
+/**
+ * Returns Commercial Works sorted by COMMERCIAL_WORKS_ORDER
+ */
+export function getCommercialWorks(): ClientWork[] {
+  const allWorks = fetchAllParsedWorks();
+  return COMMERCIAL_WORKS_ORDER.map((folderName) =>
+    allWorks.find((w) => w.folder === folderName)
+  ).filter((w): w is ClientWork => w !== undefined);
+}
+
+/**
+ * Returns all works (useful for static params)
+ */
+export function getAllClientWorks(): ClientWork[] {
+  return [...getElectionWorks(), ...getCommercialWorks()];
 }
 
 /**
@@ -153,4 +173,21 @@ export function getAllClientWorks(): ClientWork[] {
  */
 export function getClientBySlug(slug: string): ClientWork | undefined {
   return getAllClientWorks().find((c) => c.slug === slug);
+}
+
+/**
+ * Returns the gallery images for a client, excluding the cover image.
+ * This ensures the cover image appears only on the Our Works page.
+ */
+export function getClientGalleryImages(client: ClientWork): string[] {
+  return client.images.filter((image) => {
+    // Both coverImage and image might be URL encoded, but let's decode to be safe when comparing
+    try {
+      const decodedImage = decodeURIComponent(image);
+      const decodedCover = decodeURIComponent(client.coverImage);
+      return decodedImage !== decodedCover;
+    } catch {
+      return image !== client.coverImage;
+    }
+  });
 }

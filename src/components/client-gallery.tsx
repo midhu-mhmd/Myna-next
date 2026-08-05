@@ -21,14 +21,19 @@ export function ClientGallery({ images, clientName }: Props) {
 
   return (
     <>
-      {/* Masonry-style responsive grid */}
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
+      {/* Responsive Auto-Fit Grid */}
+      <div 
+        className="grid w-full gap-4 sm:gap-6"
+        style={{
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))"
+        }}
+      >
         {images.map((image, index) => (
           <button
             key={image}
             type="button"
             onClick={() => openLightbox(index)}
-            className="group relative mb-4 block w-full overflow-hidden rounded-2xl border border-white/8 bg-[#0b0b0b] break-inside-avoid transition-all duration-300 hover:border-amber-400/30 hover:shadow-[0_0_30px_rgba(251,191,36,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50"
+            className="group relative block w-full h-full overflow-hidden rounded-[2rem] border border-white/8 bg-[#0b0b0b] transition-all duration-300 hover:border-amber-400/30 hover:shadow-[0_0_30px_rgba(251,191,36,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50"
             aria-label={`View ${clientName} work ${index + 1} in fullscreen`}
           >
             <div className="relative overflow-hidden">

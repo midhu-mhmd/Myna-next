@@ -5,7 +5,7 @@ import { CursorBlob } from "@/components/cursor-blob";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { Footer } from "@/components/footer";
 import { MobileCTA } from "@/components/mobile-cta";
-import { getAllClientWorks } from "@/lib/works-data";
+import { getElectionWorks, getCommercialWorks, type ClientWork } from "@/lib/works-data";
 import { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 
@@ -25,8 +25,64 @@ function SectionBadge({ label }: { label: string }) {
   );
 }
 
+function WorkGrid({ clients }: { clients: ClientWork[] }) {
+  return (
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {clients.map((client, index) => (
+        <Link
+          key={client.slug}
+          href={`/works/${client.slug}`}
+          className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/2 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] transition-all duration-500 hover:border-amber-400/30 hover:shadow-[0_0_40px_rgba(251,191,36,0.08)] hover:-translate-y-1"
+          style={{ animationDelay: `${index * 60}ms` }}
+        >
+          {/* Cover Image */}
+          <div className="relative aspect-4/5 overflow-hidden">
+            <Image
+              src={client.coverImage}
+              alt={`${client.displayName} portfolio cover`}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            {/* Gradient overlay */}
+            <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-500" />
+
+            {/* View indicator on hover */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-500 group-hover:opacity-100">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md transition-transform duration-500 scale-75 group-hover:scale-100">
+                <ArrowUpRight
+                  size={22}
+                  className="text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Card Footer */}
+          <div className="relative px-6 py-5">
+            {/* Subtle gradient line */}
+            <div className="absolute top-0 left-6 right-6 h-px bg-linear-to-r from-transparent via-amber-400/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+            <div className="flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="truncate text-xl font-bold text-white tracking-tight md:text-2xl transition-colors duration-300 group-hover:text-amber-400">
+                  {client.displayName}
+                </h3>
+              </div>
+              <span className="shrink-0 inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/50 backdrop-blur-sm">
+                {client.images.length} works
+              </span>
+            </div>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 export default function WorksPage() {
-  const clients = getAllClientWorks();
+  const electionWorks = getElectionWorks();
+  const commercialWorks = getCommercialWorks();
 
   return (
     <SmoothScrollProvider>
@@ -61,75 +117,39 @@ export default function WorksPage() {
           </div>
         </section>
 
-        {/* Portfolio Grid Section */}
+        {/* Election Works Section */}
         <section className="relative z-10 py-12 md:py-16">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            {/* Header row with border separation */}
             <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
               <div>
-                <SectionBadge label="Portfolio" />
+                <SectionBadge label="Campaigns" />
                 <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
-                  Creative work
+                  Election Works
                 </h2>
               </div>
               <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-400 backdrop-blur-md">
-                {clients.length} portfolios
+                {electionWorks.length} portfolios
               </span>
             </div>
+            <WorkGrid clients={electionWorks} />
+          </div>
+        </section>
 
-            {/* Cover Image Card Grid */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {clients.map((client, index) => (
-                <Link
-                  key={client.slug}
-                  href={`/works/${client.slug}`}
-                  className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/2 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] transition-all duration-500 hover:border-amber-400/30 hover:shadow-[0_0_40px_rgba(251,191,36,0.08)] hover:-translate-y-1"
-                  style={{
-                    animationDelay: `${index * 60}ms`,
-                  }}
-                >
-                  {/* Cover Image */}
-                  <div className="relative aspect-4/5 overflow-hidden">
-                    <Image
-                      src={client.coverImage}
-                      alt={`${client.displayName} portfolio cover`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                    {/* Gradient overlay */}
-                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-500" />
-
-                    {/* View indicator on hover */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-500 group-hover:opacity-100">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md transition-transform duration-500 scale-75 group-hover:scale-100">
-                        <ArrowUpRight
-                          size={22}
-                          className="text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card Footer */}
-                  <div className="relative px-6 py-5">
-                    {/* Subtle gradient line */}
-                    <div className="absolute top-0 left-6 right-6 h-px bg-linear-to-r from-transparent via-amber-400/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                    <div className="flex items-end justify-between gap-3">
-                      <div className="min-w-0">
-                        <h3 className="truncate text-xl font-bold text-white tracking-tight md:text-2xl transition-colors duration-300 group-hover:text-amber-400">
-                          {client.displayName}
-                        </h3>
-                      </div>
-                      <span className="shrink-0 inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/50 backdrop-blur-sm">
-                        {client.images.length} works
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
+        {/* Commercial Works Section */}
+        <section className="relative z-10 py-12 md:py-16">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
+              <div>
+                <SectionBadge label="Brands" />
+                <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+                  Commercial Works
+                </h2>
+              </div>
+              <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-400 backdrop-blur-md">
+                {commercialWorks.length} portfolios
+              </span>
             </div>
+            <WorkGrid clients={commercialWorks} />
           </div>
         </section>
       </main>

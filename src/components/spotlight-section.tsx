@@ -1,4 +1,4 @@
-import { Mic, Video, Headphones, MonitorPlay, ArrowUpRight } from "lucide-react";
+import { Video, MonitorPlay, Palette, PenTool, ArrowUpRight } from "lucide-react";
 
 export function SpotlightSection() {
   return (
@@ -20,43 +20,8 @@ export function SpotlightSection() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="group relative h-full rounded-[2rem] border border-white/10 bg-white/2 p-8 md:p-10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-violet-500/30 hover:bg-white/4 hover:shadow-[0_20px_80px_-20px_rgba(139,92,246,0.15)] overflow-hidden">
-            {/* Dynamic ambient glow */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-violet-500/10 rounded-full blur-[100px] transition-all duration-700 group-hover:bg-violet-500/20 group-hover:scale-110 pointer-events-none" />
-            
-            <div className="relative z-10 flex flex-col h-full">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="h-14 w-14 rounded-2xl border border-white/5 bg-violet-500/10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                  <Mic size={24} className="text-violet-400" />
-                </div>
-                <div className="h-14 w-14 rounded-2xl border border-white/5 bg-violet-500/5 flex items-center justify-center transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                  <Headphones size={24} className="text-violet-300" />
-                </div>
-              </div>
-              
-              <h3 className="text-2xl font-semibold tracking-tight text-white mb-4">Podcast Production</h3>
-              <p className="text-zinc-400 font-light mb-8 leading-relaxed">
-                From recording to post-production, our fully-equipped studio delivers broadcast-quality audio. Multi-camera setups, professional lighting, and live streaming capabilities.
-              </p>
-              
-              <ul className="space-y-3 mb-10 flex-1">
-                {["Multi-Camera Recording", "Professional Editing", "Studio Rental", "Live Streaming"].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm font-light text-zinc-400">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-violet-400 shrink-0 shadow-[0_0_8px_rgba(167,139,250,0.8)]" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-violet-400 transition-all duration-300">
-                Explore Studio
-                <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </div>
-            </div>
-          </div>
-
-          {/* Video Card */}
-          <div className="group relative h-full rounded-[2rem] border border-white/10 bg-white/[0.02] p-8 md:p-10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-rose-500/30 hover:bg-white/[0.04] hover:shadow-[0_20px_80px_-20px_rgba(244,63,94,0.15)] overflow-hidden">
+          {/* Video Card (First) */}
+          <div className="group relative h-full rounded-[2rem] border border-white/10 bg-white/2 p-8 md:p-10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-rose-500/30 hover:bg-white/4 hover:shadow-[0_20px_80px_-20px_rgba(244,63,94,0.15)] overflow-hidden">
             {/* Dynamic ambient glow */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-rose-500/10 rounded-full blur-[100px] transition-all duration-700 group-hover:bg-rose-500/20 group-hover:scale-110 pointer-events-none" />
             
@@ -65,7 +30,7 @@ export function SpotlightSection() {
                 <div className="h-14 w-14 rounded-2xl border border-white/5 bg-rose-500/10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                   <Video size={24} className="text-rose-400" />
                 </div>
-                <div className="h-14 w-14 rounded-2xl border border-white/5 bg-rose-500/5 flex items-center justify-center transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+                <div className="h-14 w-14 rounded-2xl border border-white/5 bg-rose-500/5 flex items-center justify-center transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                   <MonitorPlay size={24} className="text-rose-300" />
                 </div>
               </div>
@@ -78,13 +43,49 @@ export function SpotlightSection() {
               <ul className="space-y-3 mb-10 flex-1">
                 {["Motion Graphics", "Color Grading (DI)", "Corporate Films", "Short-Form Content"].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm font-light text-zinc-400">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 flex-shrink-0 shadow-[0_0_8px_rgba(251,113,133,0.8)]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.8)]" />
                     {item}
                   </li>
                 ))}
               </ul>
 
               <div className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-rose-400 transition-all duration-300">
+                View Portfolio
+                <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </div>
+            </div>
+          </div>
+
+          {/* Graphic Design Card (Second) */}
+          <div className="group relative h-full rounded-[2rem] border border-white/10 bg-white/[0.02] p-8 md:p-10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-emerald-500/30 hover:bg-white/[0.04] hover:shadow-[0_20px_80px_-20px_rgba(16,185,129,0.15)] overflow-hidden">
+            {/* Dynamic ambient glow */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-[100px] transition-all duration-700 group-hover:bg-emerald-500/20 group-hover:scale-110 pointer-events-none" />
+            
+            <div className="relative z-10 flex flex-col h-full">
+              <div className="flex items-center gap-3 mb-8">
+                <div className="h-14 w-14 rounded-2xl border border-white/5 bg-emerald-500/10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                  <Palette size={24} className="text-emerald-400" />
+                </div>
+                <div className="h-14 w-14 rounded-2xl border border-white/5 bg-emerald-500/5 flex items-center justify-center transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+                  <PenTool size={24} className="text-emerald-300" />
+                </div>
+              </div>
+              
+              <h3 className="text-2xl font-semibold tracking-tight text-white mb-4">Graphic Design</h3>
+              <p className="text-zinc-400 font-light mb-8 leading-relaxed">
+                Visual identity that stands out. We create striking designs that capture your brand's essence and communicate your message effectively across all mediums.
+              </p>
+              
+              <ul className="space-y-3 mb-10 flex-1">
+                {["Branding & Visual Identity", "Social Media Creatives", "Print Design", "Publicity Design"].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm font-light text-zinc-400">
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-400 flex-shrink-0 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-emerald-400 transition-all duration-300">
                 View Portfolio
                 <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
