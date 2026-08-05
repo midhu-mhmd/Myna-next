@@ -42,7 +42,7 @@ function WorkGrid({ clients }: { clients: ClientWork[] }) {
               alt={`${client.displayName} portfolio cover`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              className="object-cover object-center scale-110 transition-transform duration-700 ease-out group-hover:scale-115"
             />
             {/* Gradient overlay */}
             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-500" />
@@ -117,28 +117,10 @@ export default function WorksPage() {
           </div>
         </section>
 
-        {/* Election Works Section */}
-        <section className="relative z-10 py-12 md:py-16">
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
-              <div>
-                <SectionBadge label="Campaigns" />
-                <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
-                  Election Works
-                </h2>
-              </div>
-              <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-400 backdrop-blur-md">
-                {electionWorks.length} portfolios
-              </span>
-            </div>
-            <WorkGrid clients={electionWorks} />
-          </div>
-        </section>
-
         {/* Commercial Works Section */}
         <section className="relative z-10 py-12 md:py-16">
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
+          <div className="mx-auto max-w-7xl px-5 md:px-8 mb-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
               <div>
                 <SectionBadge label="Brands" />
                 <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
@@ -149,7 +131,29 @@ export default function WorksPage() {
                 {commercialWorks.length} portfolios
               </span>
             </div>
+          </div>
+          <div className="px-0">
             <WorkGrid clients={commercialWorks} />
+          </div>
+        </section>
+
+        {/* Election Works Section */}
+        <section className="relative z-10 py-12 md:py-16">
+          <div className="mx-auto max-w-7xl px-5 md:px-8 mb-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
+              <div>
+                <SectionBadge label="Campaigns" />
+                <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+                  Election Works
+                </h2>
+              </div>
+              <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-400 backdrop-blur-md">
+                {electionWorks.length} portfolios
+              </span>
+            </div>
+          </div>
+          <div className="px-0">
+            <WorkGrid clients={electionWorks} />
           </div>
         </section>
       </main>

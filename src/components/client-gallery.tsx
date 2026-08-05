@@ -36,15 +36,13 @@ export function ClientGallery({ images, clientName }: Props) {
             className="group relative block w-full h-full overflow-hidden rounded-[2rem] border border-white/8 bg-[#0b0b0b] transition-all duration-300 hover:border-amber-400/30 hover:shadow-[0_0_30px_rgba(251,191,36,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50"
             aria-label={`View ${clientName} work ${index + 1} in fullscreen`}
           >
-            <div className="relative overflow-hidden">
+            <div className="relative aspect-4/5 w-full overflow-hidden">
               <Image
                 src={image}
                 alt={`${clientName} work ${index + 1}`}
-                width={800}
-                height={1000}
+                fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                style={{ width: "100%", height: "auto", display: "block" }}
+                className="object-cover object-center scale-110 transition-transform duration-700 ease-out group-hover:scale-115"
               />
 
               {/* Hover overlay */}

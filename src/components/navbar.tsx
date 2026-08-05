@@ -34,30 +34,27 @@ export function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 transition-all duration-300"
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 sm:px-6 py-2 sm:py-3 transition-all duration-300 ${
-            scrolled
+          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 sm:px-6 py-2 sm:py-3 transition-all duration-300 ${scrolled
               ? "bg-zinc-950/80 backdrop-blur-md border border-white/10 shadow-2xl shadow-black/50"
               : "bg-transparent border border-transparent"
-          }`}
+            }`}
         >
           {/* Logo */}
           <Link
             href="/"
-            className="group relative isolate inline-flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-500 ease-out hover:scale-[1.04] sm:h-12 sm:w-12"
+            className="group relative inline-flex h-10 items-center justify-center rounded-full bg-white px-3 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-transform duration-500 ease-out hover:scale-[1.04] sm:h-12"
             aria-label="Myna home"
           >
-            {/* Outer soft ambient glow */}
-            <span className="absolute inset-[-44%] -z-10 rounded-full bg-[radial-gradient(circle,_rgba(249,182,21,0.22)_0%,_rgba(251,199,69,0.10)_40%,_transparent_72%)] opacity-80 blur-2xl mix-blend-screen transition-opacity duration-500 ease-out group-hover:opacity-100 sm:inset-[-50%]" />
-            {/* Inner concentrated glow for depth */}
-            <span className="absolute inset-[-18%] -z-10 rounded-full bg-[radial-gradient(circle,_rgba(249,182,21,0.18)_0%,_rgba(251,191,36,0.06)_60%,_transparent_100%)] opacity-90 blur-lg mix-blend-screen transition-opacity duration-500 ease-out group-hover:opacity-100 sm:inset-[-22%]" />
-            <Image
-              src="/myna-logo.png"
-              alt="Myna Logo"
-              fill
-              sizes="(max-width: 640px) 2.5rem, 3rem"
-              className="relative object-contain object-center brightness-[1.25] contrast-[1.15] saturate-[1.08] drop-shadow-[0_0_6px_rgba(249,182,21,0.15)] transition-[filter] duration-500 ease-out group-hover:brightness-[1.32] group-hover:drop-shadow-[0_0_10px_rgba(249,182,21,0.22)]"
-              preload
-            />
+            <div className="relative h-8 w-8 sm:h-10 sm:w-10">
+              <Image
+                src="/myna-logo.png"
+                alt="Myna Logo"
+                fill
+                sizes="(max-width: 640px) 2.5rem, 3rem"
+                className="relative object-contain object-center"
+                preload
+              />
+            </div>
           </Link>
 
           {/* Desktop Navigation Pill */}

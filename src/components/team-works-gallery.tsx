@@ -174,7 +174,7 @@ export function TeamWorksGallery({ teamWork }: { teamWork: TeamWork[] }) {
                       alt={`${team.team} work ${index + 1}`}
                       fill
                       sizes="(max-width: 768px) 80vw, (max-width: 1200px) 40vw, 30vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="object-cover object-center scale-110 transition-transform duration-700 ease-out group-hover:scale-115"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent" />
                   </div>
