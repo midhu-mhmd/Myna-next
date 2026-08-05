@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ArrowDown, Sparkles, Target, Users } from "lucide-react";
+import { useState } from "react";
 import { Footer } from "@/components/footer";
 
 const Navbar = dynamic(() => import("@/components/navbar").then((mod) => mod.Navbar), { ssr: false });
@@ -125,14 +126,19 @@ function AboutMYNA() {
 }
 
 function FounderPortrait({ src, alt }: { src: string; alt: string }) {
+  const [isTapped, setIsTapped] = useState(false);
+
   return (
-    <div className="group relative aspect-4/5 overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-sm">
+    <div 
+      className="group relative aspect-4/5 overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-sm cursor-pointer"
+      onClick={() => setIsTapped(!isTapped)}
+    >
       <img
         src={src}
         alt={alt}
-        className="h-full w-full object-cover grayscale-50 transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
+        className={`h-full w-full object-cover transition-all duration-700 ease-out sm:group-hover:scale-105 sm:group-hover:grayscale-0 ${isTapped ? "grayscale-0 scale-105" : "grayscale-50"}`}
       />
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-zinc-950/80 via-transparent to-transparent opacity-60 transition-opacity duration-700 group-hover:opacity-40" />
+      <div className={`pointer-events-none absolute inset-0 bg-linear-to-t from-zinc-950/80 via-transparent to-transparent transition-opacity duration-700 sm:group-hover:opacity-40 ${isTapped ? "opacity-40" : "opacity-60"}`} />
     </div>
   );
 }
