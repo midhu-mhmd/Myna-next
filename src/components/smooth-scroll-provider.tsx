@@ -3,13 +3,15 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useIsTouch } from "@/hooks/use-mobile";
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
   const reducedMotion = useReducedMotion();
+  const isTouch = useIsTouch();
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || isTouch) return;
 
     const lenis = new Lenis({
       duration: 1.2,
@@ -18,17 +20,20 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     });
     lenisRef.current = lenis;
 
+    let rafId: number;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+
+    rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, isTouch]);
 
   return <>{children}</>;
 }
