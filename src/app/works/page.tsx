@@ -1,87 +1,19 @@
-import fs from "node:fs";
-import path from "node:path";
+import Link from "next/link";
+import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import { CursorBlob } from "@/components/cursor-blob";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { Footer } from "@/components/footer";
 import { MobileCTA } from "@/components/mobile-cta";
-import { TeamWorksGallery } from "@/components/team-works-gallery";
+import { getAllClientWorks } from "@/lib/works-data";
 import { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Our Works",
-  description: "Explore the portfolio and creative projects of Myna Media Production Studio.",
+  description:
+    "Explore the portfolio and creative projects of Myna Media Production Studio.",
 };
-
-type TeamWork = {
-  team: string;
-  images: string[];
-};
-
-const ELECTION_WORKS_ORDER = [
-  "siddheeq",
-  "Ramesh Pisharody",
-  "muhsin",
-  "balram",
-  "sandheep",
-  "abijith",
-  "chamakkala",
-  "praveen",
-  "aaryadan",
-  "priyanga gandhi",
-  "rahul",
-  "rahul gandhi",
-  "shafi",
-  "sunil",
-  "galaxy",
-  "Saras mela",
-  "Doora",
-  "siniq life",
-  "thapasya",
-  "Majastic",
-  "Housat"
-];
-
-function getTeamWork(): TeamWork[] {
-  const publicDir = path.join(process.cwd(), "public");
-
-  return fs
-    .readdirSync(publicDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => {
-      const folderPath = path.join(publicDir, entry.name);
-      const images = fs
-        .readdirSync(folderPath)
-        .filter((file) => /\.(jpe?g|png|webp|gif|avif|svg)$/i.test(file))
-        .sort((a, b) => a.localeCompare(b));
-
-      return {
-        team: entry.name,
-        images: images.map(
-          (file) => `/${encodeURIComponent(entry.name)}/${encodeURIComponent(file)}`
-        ),
-      };
-    })
-    .filter((team) => team.images.length > 0)
-    .sort((a, b) => {
-      const indexA = ELECTION_WORKS_ORDER.indexOf(a.team);
-      const indexB = ELECTION_WORKS_ORDER.indexOf(b.team);
-      
-      // If both are in the specific list, sort by the specific list order
-      if (indexA !== -1 && indexB !== -1) {
-        return indexA - indexB;
-      }
-      
-      // If only A is in the specific list, A comes first
-      if (indexA !== -1) return -1;
-      
-      // If only B is in the specific list, B comes first
-      if (indexB !== -1) return 1;
-      
-      // If neither is in the list, keep original alphabetical sorting
-      return a.team.localeCompare(b.team);
-    });
-}
 
 // Reusable Glassmorphic Pill Badge (Matching the Homepage)
 function SectionBadge({ label }: { label: string }) {
@@ -94,7 +26,7 @@ function SectionBadge({ label }: { label: string }) {
 }
 
 export default function WorksPage() {
-  const teamWork = getTeamWork();
+  const clients = getAllClientWorks();
 
   return (
     <SmoothScrollProvider>
@@ -102,7 +34,6 @@ export default function WorksPage() {
       <Navbar />
 
       <main className="flex-1 bg-zinc-950">
-        
         {/* Hero Section */}
         <section className="relative overflow-hidden pb-16 pt-20 md:pb-24 md:pt-40">
           {/* Ambient Glowing Background */}
@@ -130,10 +61,9 @@ export default function WorksPage() {
           </div>
         </section>
 
-        {/* Gallery Layout Section */}
+        {/* Portfolio Grid Section */}
         <section className="relative z-10 py-12 md:py-16">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            
             {/* Header row with border separation */}
             <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10">
               <div>
@@ -143,16 +73,65 @@ export default function WorksPage() {
                 </h2>
               </div>
               <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-400 backdrop-blur-md">
-                {teamWork.length} portfolios
+                {clients.length} portfolios
               </span>
             </div>
 
-            {/* Injected Client Component */}
-            <TeamWorksGallery teamWork={teamWork} />
+            {/* Cover Image Card Grid */}
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {clients.map((client, index) => (
+                <Link
+                  key={client.slug}
+                  href={`/works/${client.slug}`}
+                  className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/2 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] transition-all duration-500 hover:border-amber-400/30 hover:shadow-[0_0_40px_rgba(251,191,36,0.08)] hover:-translate-y-1"
+                  style={{
+                    animationDelay: `${index * 60}ms`,
+                  }}
+                >
+                  {/* Cover Image */}
+                  <div className="relative aspect-4/5 overflow-hidden">
+                    <Image
+                      src={client.coverImage}
+                      alt={`${client.displayName} portfolio cover`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    {/* Gradient overlay */}
+                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-500" />
+
+                    {/* View indicator on hover */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-500 group-hover:opacity-100">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md transition-transform duration-500 scale-75 group-hover:scale-100">
+                        <ArrowUpRight
+                          size={22}
+                          className="text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card Footer */}
+                  <div className="relative px-6 py-5">
+                    {/* Subtle gradient line */}
+                    <div className="absolute top-0 left-6 right-6 h-px bg-linear-to-r from-transparent via-amber-400/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                    <div className="flex items-end justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="truncate text-xl font-bold text-white tracking-tight md:text-2xl transition-colors duration-300 group-hover:text-amber-400">
+                          {client.displayName}
+                        </h3>
+                      </div>
+                      <span className="shrink-0 inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/50 backdrop-blur-sm">
+                        {client.images.length} works
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
-
-        {/* Spotlight removed for simplified layout */}
       </main>
 
       <Footer />
