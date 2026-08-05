@@ -42,7 +42,7 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="group relative inline-flex h-10 items-center justify-center rounded-full bg-white px-3 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-transform duration-500 ease-out hover:scale-[1.04] sm:h-12"
+            className="group relative inline-flex h-10 items-center justify-center rounded-full bg-white border border-white/80 px-3 py-2 shadow-[0_24px_80px_rgba(0,0,0,0.12)] transition-transform duration-500 ease-out hover:scale-[1.04] sm:h-12"
             aria-label="Myna home"
           >
             <div className="relative h-8 w-8 sm:h-10 sm:w-10">
