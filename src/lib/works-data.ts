@@ -38,6 +38,8 @@ const DISPLAY_NAME_MAP: Record<string, string> = {
   Doora: "Doora",
   Housat: "Housat",
   "Ramesh Pisharody": "Ramesh Pisharody",
+  "Brand 1": "Brand Work 1",
+  "Brand 2": "Brand Work 2",
 };
 
 /** Explicit ordering for Election Works */
@@ -67,6 +69,21 @@ export const COMMERCIAL_WORKS_ORDER = [
   "Housat",
 ];
 
+/** Explicit ordering for Brands */
+export const BRANDS_ORDER = [
+  "Carbon Diamonds",
+  "Cellora",
+  "Devalokam Hotel",
+  "Doner Coach",
+  "Edupathy",
+  "Intrec",
+  "Pallavi Namdev",
+  "Smart Trading",
+  "Yellove",
+  "Brand 1",
+  "Brand 2"
+];
+
 /** Optional per-folder cover image overrides (relative to public/). */
 const COVER_OVERRIDES: Record<string, string> = {
   thapasya: "/thapasya/photo_2026-07-31_15-46-06.jpg",
@@ -86,6 +103,7 @@ const COVER_OVERRIDES: Record<string, string> = {
   "rahul gandhi": "/rahul gandhi/photo_2026-07-31_15-40-11.jpg",
   sunil: "/sunil/photo_2026-07-31_15-47-07.jpg",
   Doora: "/Doora/photo_2026-07-30_10-48-41.jpg",
+  Edupathy: "/Edupathy/WhatsApp%20Image%202026-08-24%20at%2012.23.58%20PM.jpeg",
 };
 
 /** Folders in /public that are NOT client work folders */
@@ -161,10 +179,20 @@ export function getCommercialWorks(): ClientWork[] {
 }
 
 /**
+ * Returns Brands works sorted by BRANDS_ORDER
+ */
+export function getBrandsWorks(): ClientWork[] {
+  const allWorks = fetchAllParsedWorks();
+  return BRANDS_ORDER.map((folderName) =>
+    allWorks.find((w) => w.folder === folderName)
+  ).filter((w): w is ClientWork => w !== undefined);
+}
+
+/**
  * Returns all works (useful for static params)
  */
 export function getAllClientWorks(): ClientWork[] {
-  return [...getElectionWorks(), ...getCommercialWorks()];
+  return [...getElectionWorks(), ...getCommercialWorks(), ...getBrandsWorks()];
 }
 
 /**

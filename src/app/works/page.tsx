@@ -5,7 +5,7 @@ import { CursorBlob } from "@/components/cursor-blob";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { Footer } from "@/components/footer";
 import { MobileCTA } from "@/components/mobile-cta";
-import { getElectionWorks, getCommercialWorks, type ClientWork } from "@/lib/works-data";
+import { getElectionWorks, getCommercialWorks, getBrandsWorks, type ClientWork } from "@/lib/works-data";
 import { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 
@@ -83,6 +83,7 @@ function WorkGrid({ clients }: { clients: ClientWork[] }) {
 export default function WorksPage() {
   const electionWorks = getElectionWorks();
   const commercialWorks = getCommercialWorks();
+  const brandsWorks = getBrandsWorks();
 
   return (
     <SmoothScrollProvider>
@@ -128,12 +129,12 @@ export default function WorksPage() {
                 </h2>
               </div>
               <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-400 backdrop-blur-md">
-                {commercialWorks.length} portfolios
+                {commercialWorks.length + brandsWorks.length} portfolios
               </span>
             </div>
           </div>
           <div className="px-0">
-            <WorkGrid clients={commercialWorks} />
+            <WorkGrid clients={[...commercialWorks, ...brandsWorks]} />
           </div>
         </section>
 

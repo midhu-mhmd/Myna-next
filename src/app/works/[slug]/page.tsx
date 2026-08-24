@@ -115,28 +115,30 @@ export default async function ClientWorkPage({ params }: PageProps) {
         </section>
 
         {/* Gallery Section */}
-        <section className="relative z-10 py-12 md:py-20 w-full overflow-hidden">
-          <div className="w-full px-2 sm:px-4 md:px-6">
-            {/* Section header */}
-            <div className="mx-auto max-w-7xl mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10 px-3 md:px-2">
-              <div>
-                <SectionBadge label="Gallery" />
-                <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
-                  Complete Collection
-                </h2>
-                <p className="mt-2 text-sm font-light text-zinc-500 md:text-base">
-                  Click any image to view in fullscreen
-                </p>
+        {getClientGalleryImages(client).length > 0 && (
+          <section className="relative z-10 py-12 md:py-20 w-full overflow-hidden">
+            <div className="w-full px-2 sm:px-4 md:px-6">
+              {/* Section header */}
+              <div className="mx-auto max-w-7xl mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-white/10 px-3 md:px-2">
+                <div>
+                  <SectionBadge label="Gallery" />
+                  <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+                    Complete Collection
+                  </h2>
+                  <p className="mt-2 text-sm font-light text-zinc-500 md:text-base">
+                    Click any image to view in fullscreen
+                  </p>
+                </div>
               </div>
-            </div>
 
-            {/* Client Gallery with Lightbox */}
-            <ClientGallery
-              images={getClientGalleryImages(client)}
-              clientName={client.displayName}
-            />
-          </div>
-        </section>
+              {/* Client Gallery with Lightbox */}
+              <ClientGallery
+                images={getClientGalleryImages(client)}
+                clientName={client.displayName}
+              />
+            </div>
+          </section>
+        )}
 
         {/* Bottom CTA - Back to Works */}
         <section className="relative pb-20 md:pb-28">

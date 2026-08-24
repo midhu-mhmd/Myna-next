@@ -34,7 +34,7 @@ export function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 transition-all duration-300"
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 sm:px-6 py-2 sm:py-3 transition-all duration-300 ${scrolled
+          className={`relative mx-auto flex max-w-7xl items-center justify-between rounded-full px-3 sm:px-6 py-2 sm:py-3 transition-all duration-300 ${scrolled
               ? "bg-zinc-950/80 backdrop-blur-md border border-white/10 shadow-2xl shadow-black/50"
               : "bg-transparent border border-transparent"
             }`}
@@ -59,7 +59,7 @@ export function Navbar() {
 
           {/* Desktop Navigation Pill */}
           <nav
-            className="hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-white/3 px-3 py-1.5 backdrop-blur-md"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-white/3 px-3 py-1.5 backdrop-blur-md"
             aria-label="Main navigation"
           >
             {NAV_LINKS.map((link) => (
