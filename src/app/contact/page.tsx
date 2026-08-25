@@ -139,10 +139,10 @@ function ContactSection() {
                     Call Us
                   </h4>
                   <a
-                    href="tel:+919526479579"
+                    href="tel:+919526800845"
                     className="font-light text-zinc-400 transition-colors hover:text-amber-400"
                   >
-                    +91 95264 79579
+                    +91 95268 00845
                   </a>
                 </div>
               </div>

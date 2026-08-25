@@ -1,6 +1,6 @@
 export function HeroSection() {
   return (
-    <section id="hero" className="relative flex min-h-[70vh] md:min-h-dvh items-center justify-center overflow-hidden bg-zinc-950 text-white" aria-label="Hero">
+    <section id="hero" className="relative flex w-full aspect-video md:aspect-auto md:min-h-dvh items-center justify-center overflow-hidden bg-zinc-950 text-white" aria-label="Hero">
       {/* Video Background */}
       <video
         autoPlay

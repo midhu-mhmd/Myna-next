@@ -113,8 +113,8 @@ export function Footer() {
 
           {/* Contact row */}
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 py-8 border-t border-white/10 text-xs text-zinc-400 font-light">
-            <a href="tel:+919526479579" className="flex items-center gap-2 hover:text-amber-400 transition-colors">
-              <Phone size={14} className="text-amber-400" /> +91 95264 79579
+            <a href="tel:+919526800845" className="flex items-center gap-2 hover:text-amber-400 transition-colors">
+              <Phone size={14} className="text-amber-400" /> +91 95268 00845
             </a>
             <a href="mailto:mynaadsandfilms@gmail.com" className="flex items-center gap-2 hover:text-amber-400 transition-colors">
               <Mail size={14} className="text-amber-400" /> mynaadsandfilms@gmail.com

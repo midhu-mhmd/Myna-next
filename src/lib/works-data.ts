@@ -40,6 +40,7 @@ const DISPLAY_NAME_MAP: Record<string, string> = {
   "Ramesh Pisharody": "Ramesh Pisharody",
   "Brand 1": "Brand Work 1",
   "Brand 2": "Brand Work 2",
+  "Yakshe": "Yakshi",
 };
 
 /** Explicit ordering for Election Works */
@@ -62,11 +63,22 @@ export const ELECTION_WORKS_ORDER = [
 
 /** Explicit ordering for Commercial Works */
 export const COMMERCIAL_WORKS_ORDER = [
+  "Regal",
+  "Moowings",
+  "Yakshe",
   "galaxy",
   "Doora",
   "siniq life",
   "thapasya",
   "Housat",
+  "Monkey Pen",
+  "World Air",
+  "Sia London",
+  "Parampuzhayil",
+  "Nadana",
+  "Seerah",
+  "Roof India",
+  "Sreevyasa",
 ];
 
 /** Explicit ordering for Brands */
